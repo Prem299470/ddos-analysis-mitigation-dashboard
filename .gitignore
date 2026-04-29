@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Local Netlify folder
+.netlify/
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/

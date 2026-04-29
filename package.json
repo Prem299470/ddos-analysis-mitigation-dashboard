@@ -1,0 +1,37 @@
+{
+  "name": "ddos-analysis-dashboard",
+  "version": "1.0.0",
+  "description": "A full-stack cybersecurity dashboard for analyzing DDoS attack patterns with layered detection and mitigation controls.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "ddos",
+    "cybersecurity",
+    "dashboard",
+    "full-stack",
+    "netlify",
+    "express",
+    "traffic-analysis",
+    "network-security"
+  ],
+  "author": "Prem Ranjith Varma K",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Prem299470/ddos-analysis-mitigation-dashboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Prem299470/ddos-analysis-mitigation-dashboard/issues"
+  },
+  "homepage": "https://github.com/Prem299470/ddos-analysis-mitigation-dashboard#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

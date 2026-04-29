@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DDoS Attack Analysis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero panel reveal">
+        <div class="hero-copy">
+          <p class="eyebrow">Full-Stack Cybersecurity Project</p>
+          <h1>Analysis of DDoS Attack Patterns and Mitigation Techniques</h1>
+          <p class="hero-text">
+            Monitor traffic against a learned baseline, compare user behavior patterns, measure entropy shifts,
+            inspect protocol anomalies, and confirm attacks only when multiple indicators agree.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <label class="field">
+            <span>Attack Scenario</span>
+            <select id="scenarioSelect"></select>
+          </label>
+
+          <div class="button-row">
+            <button id="refreshButton" class="btn btn-primary" type="button">Refresh Analysis</button>
+            <button id="resetButton" class="btn btn-secondary" type="button">Reset Demo</button>
+          </div>
+
+          <div class="status-chip" id="liveStatus">Loading live telemetry...</div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="metrics-grid reveal" id="metricsGrid"></section>
+
+        <section class="content-grid">
+          <article class="panel chart-panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Analysis</p>
+                <h2>Observed Traffic vs Baseline</h2>
+              </div>
+              <span class="tag" id="trafficTag">Adaptive moving baseline</span>
+            </div>
+            <div id="trafficChart" class="chart"></div>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Decision Layers</p>
+                <h2>Layer Confidence</h2>
+              </div>
+              <span class="tag">Multi-signal validation</span>
+            </div>
+            <div id="signalMatrix" class="signal-matrix"></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Detection Findings</p>
+                <h2>Incident Queue</h2>
+              </div>
+            </div>
+            <div id="incidentList" class="stack-list"></div>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Decision Engine</p>
+                <h2>Hybrid Detection Verdict</h2>
+              </div>
+            </div>
+            <div id="decisionEngine" class="stack-list"></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Acquisition</p>
+                <h2>Feature Extraction Pipeline</h2>
+              </div>
+            </div>
+            <div id="pipelineList" class="stack-list"></div>
+            <div id="featureVector" class="feature-grid"></div>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Analysis Snapshot</p>
+                <h2>Behavior, Entropy, and Protocol State</h2>
+              </div>
+            </div>
+            <div id="analysisSnapshot" class="stat-grid"></div>
+            <div class="subsection">
+              <div class="subsection-head">
+                <h3>Protocol Distribution</h3>
+                <span class="tag">Live mix</span>
+              </div>
+              <div id="protocolBreakdown" class="protocol-list"></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Mitigation</p>
+                <h2>Response Controls</h2>
+              </div>
+            </div>
+            <div id="mitigationGrid" class="mitigation-grid"></div>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Recommended Next Steps</p>
+                <h2>Defense Guidance</h2>
+              </div>
+            </div>
+            <div id="recommendationList" class="stack-list recommendations"></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Source Analysis</p>
+                <h2>Suspicious IP Activity</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>IP Address</th>
+                    <th>Requests</th>
+                    <th>Packet Size</th>
+                    <th>Protocol</th>
+                    <th>Risk</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ipTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Attack Progression</p>
+                <h2>Response Timeline</h2>
+              </div>
+            </div>
+            <div id="timelineList" class="timeline"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+  </html>
